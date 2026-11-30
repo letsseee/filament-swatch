@@ -1,0 +1,7 @@
+# Signing output and built zips: the release workflow signs and zips the plugin itself
+plugin/manifest.txt
+plugin/manifest.sig
+*.zip
+
+# Keys never go in the repository (the private key lives in C:\Users\Charl\.prusaslicer-plugin-keys)
+*.pem

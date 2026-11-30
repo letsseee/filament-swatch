@@ -1,0 +1,14 @@
+{
+	"id": "io.github.letsseee.filament-swatch",
+	"name": "Filament Swatch",
+	"version": "1.0.0",
+	"min_slicer_version": "3.0.0-alpha15",
+	"author": "3add5668-bbb0-43b7-857f-7a6395ed9472",
+	"description": "Adds a printable swatch card for the selected filament to the bed. The card shows the filament name and its nozzle and bed temperatures in raised text, a stepped 0.2 to 1.0 mm strip that shows how see-through it is, and a keyring hole. Print one per spool and keep them on a ring.",
+	"license": "MIT",
+	"web": "https://github.com/letsseee/filament-swatch",
+	"repo": "https://github.com/letsseee/filament-swatch",
+	"required_apis": {
+		"project.plugin": "1.0.0"
+	}
+}

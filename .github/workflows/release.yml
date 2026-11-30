@@ -1,0 +1,21 @@
+name: Publish to Plugin Marketplace
+
+# Runs when a GitHub release is published. It signs the plugin in the plugin/ folder and
+# uploads it to Prusa's Plugin Marketplace. Tag releases v<version>, matching manifest.json.
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+  id-token: write # lets the run prove which repository and workflow it is
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: prusa3d/plugin-marketplace-publish@v1
+        with:
+          path: plugin
+          private-key: ${{ secrets.PRUSA_SLICER_PLUGIN_MARKETPLACE_SIGNING_KEY }}
