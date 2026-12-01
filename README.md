@@ -24,7 +24,7 @@ The card has:
 
 | Setting | Default | What it does |
 |---|---|---|
-| Name on the card | blank | Leave blank to use the selected filament's name. Type a name to use that instead. |
+| Name on the card | blank | Leave blank to use the filament's brand and material, for example *Prusament PLA*. Type a name to use that instead, for example *Prusament PC Blend*. |
 | Second line | blank | An extra line under the name, for example the colour. |
 | Card width (mm) | 75 | 50 to 150. |
 | Card height (mm) | 40 | 25 to 80. |
@@ -34,7 +34,10 @@ The card has:
 A long name goes onto two lines, and any line that doesn't fit gets smaller until it does.
 Numbers outside the ranges above are moved into them.
 
-PrusaSlicer's filament presets don't include the colour, so type it on the second line.
+Plugins can't read the name of the filament preset, only its settings, so the card's name is
+made from the brand and material settings. For a preset such as *Prusament PC Blend* that gives
+*Prusament PC*. Type the full name in **Name on the card** when you want it. PrusaSlicer's filament
+presets don't include the colour either, so type it on the second line.
 If something goes wrong, the plugin puts a plate on the bed with the message in raised text,
 because PrusaSlicer doesn't show plugin errors.
 

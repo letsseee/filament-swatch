@@ -12,7 +12,7 @@ info = {
     title = "Filament swatch card",
     menu = "Filament/Swatch card",
     params = {
-        {name = "name", label = "Name on the card (blank = the selected filament's name)", type = "string", default = ""},
+        {name = "name", label = "Name on the card (blank = brand + material, e.g. Prusament PLA)", type = "string", default = ""},
         {name = "note", label = "Second line, e.g. the colour (optional)", type = "string", default = ""},
         {name = "width_mm", label = "Card width (mm)", type = "float", default = 75},
         {name = "height_mm", label = "Card height (mm)", type = "float", default = 40},
@@ -95,15 +95,14 @@ local function clean_preset_name(name)
 end
 
 local function filament_name(box)
-    -- The name of the selected filament preset, if PrusaSlicer lets plugins read it.
-    for _, key in ipairs({"filament_settings_id", "preset_name", "filament_preset"}) do
-        local name = clean_preset_name(read_text(box, key))
-        if name ~= "" then
-            log("name from " .. key .. ": " .. name)
-            return name
-        end
+    -- The preset's own name ("Prusament PC Blend"), if PrusaSlicer ever lets plugins read it.
+    -- In 3.0.0-alpha15 it doesn't: plugins see only the filament settings, so this fails and
+    -- the card uses brand + material ("Prusament PC").
+    local preset = clean_preset_name(read_text(box, "filament_settings_id"))
+    if preset ~= "" then
+        log("name from the preset: " .. preset)
+        return preset
     end
-    -- Otherwise brand + material, for example "Prusament PLA".
     local vendor = read_text(box, "filament_vendor")
     local material = read_text(box, "filament_type")
     if vendor == "(Unknown)" then vendor = "" end
